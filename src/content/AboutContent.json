@@ -1,0 +1,16 @@
+{
+  "title": "About Outbit",
+  "text": "Outbit develops modern, reliable, and scalable digital solutions—ranging from mobile apps to websites and web platforms—designed to help businesses grow with speed and efficiency.",
+  "section": [
+    {
+      "title": "What We Do",
+      "content": "We build high-quality mobile applications, websites, and custom web platforms tailored to your business needs.",
+      "icon": "notes.svg"
+    },
+    {
+      "title": "Why Choose Us?",
+      "content": "Our solutions are built for performance, security, and long-term scalability, backed by dependable technical support.",
+      "icon": "notes.svg"
+    }
+  ]
+}
