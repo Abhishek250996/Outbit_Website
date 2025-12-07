@@ -22,37 +22,60 @@ const Contact = ({ title, content, id, t }: ContactProps) => {
   // --------------------------------------
   // FINAL WORKING SUBMIT HANDLER (TS FIXED)
   // --------------------------------------
-  const submitForm = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+ const submitForm = async (event: React.FormEvent<HTMLFormElement>) => {
+  event.preventDefault();
 
-    if (!values.name || !values.email || !values.message) {
-      return alert("All fields are required");
-    }
+  if (!values.name || !values.email || !values.message) {
+    return alert("All fields are required");
+  }
 
-    try {
-      const res = await fetch("https://outbitbackend-production.up.railway.app/api/contact", {
+const getISTTimestamp = () => {
+  const date = new Date();
+  const ISTOffset = 5.5 * 60 * 60 * 1000; // IST = UTC +5:30
+  const istDate = new Date(date.getTime() + ISTOffset);
+
+  const year = istDate.getUTCFullYear();
+  const month = String(istDate.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(istDate.getUTCDate()).padStart(2, "0");
+  const hours = String(istDate.getUTCHours()).padStart(2, "0");
+  const minutes = String(istDate.getUTCMinutes()).padStart(2, "0");
+  const seconds = String(istDate.getUTCSeconds()).padStart(2, "0");
+
+  return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+};
+
+
+  const payload = {
+    ...values,
+    created_at: getISTTimestamp(),
+  };
+
+  try {
+    const res = await fetch(
+      "https://outbitbackend-production.up.railway.app/api/contact",
+      {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-
-      const data = await res.json();
-
-      if (res.ok) {
-        alert("Message submitted successfully!");
-
-        // Clear form
-        values.name = "";
-        values.email = "";
-        values.message = "";
-      } else {
-        alert(data.msg || "Failed to send message.");
+        body: JSON.stringify(payload),
       }
-    } catch (err) {
-      console.error("Server error:", err);
-      alert("Server error, please try again later.");
+    );
+
+    const data = await res.json();
+
+    if (res.ok) {
+      alert("Message submitted successfully!");
+
+      values.name = "";
+      values.email = "";
+      values.message = "";
+    } else {
+      alert(data.msg || "Failed to send message.");
     }
-  };
+  } catch (err) {
+    console.error("Server error:", err);
+    alert("Server error, please try again later.");
+  }
+};
 
   return (
     <ContactContainer id={id}>
